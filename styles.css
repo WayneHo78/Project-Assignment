@@ -1,0 +1,122 @@
+/* Reset margins and set fullscreen layout */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+/* Make the map take up the whole screen */
+#map {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Floating overlay panel for details */
+.info-panel {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    width: 220px;
+}
+
+.info-panel h3 {
+    margin: 0 0 5px 0;
+    font-size: 16px;
+    color: #333;
+}
+
+#update-time {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* Legend items layout */
+.legend {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #444;
+}
+
+.legend-color {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1px solid rgba(0,0,0,0.2);
+}
+
+/* ==========================================================================
+   FIXED: TOGGLE SWITCH STRUCTURAL & ANIMATION RULES
+   ========================================================================== */
+
+/* Base container rule to establish layout bounds */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 90px; /* Slightly widened to fit text nicely */
+    height: 24px;
+}
+
+/* Completely hide the default native browser checkbox box */
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* Style for the slider background track */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #007bff; /* Blue when unchecked (LIVE) */
+    transition: background-color 0.3s ease;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Switch state: Change background track color to green when checked (TEST) */
+.switch input:checked + .slider {
+    background-color: #28a745;
+}
+
+/* Inject context labels cleanly using pseudo-elements */
+.switch input:checked + .slider:before {
+    content: "TEST DATA";
+}
+
+.switch input:not(:checked) + .slider:before {
+    content: "LIVE API";
+}
+
+/* Add a subtle hover interaction feedback to improve user experience */
+.slider:hover {
+    filter: brightness(1.05);
+}
